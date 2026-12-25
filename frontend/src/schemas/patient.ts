@@ -30,15 +30,15 @@ export const createPatientSchema = z.object({
 export type CreatePatientFormData = z.infer<typeof createPatientSchema>;
 
 export const genderOptions = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-  { value: "other", label: "Other" },
+  { value: "male", label: "Laki-laki" },
+  { value: "female", label: "Perempuan" },
+  { value: "other", label: "Lainnya" },
 ] as const;
 
 export const patientTypeOptions = [
-  { value: "teacher", label: "Teacher" },
-  { value: "student", label: "Student" },
-  { value: "general", label: "General" },
+  { value: "teacher", label: "Guru" },
+  { value: "student", label: "Santri" },
+  { value: "general", label: "Umum" },
 ] as const;
 
 export const bloodTypeOptions = [

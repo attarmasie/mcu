@@ -10,7 +10,7 @@ export const Route = createFileRoute("/patients/")({
 
 function RouteComponent() {
   return (
-    <DashboardLayout breadcrumb={[{ type: "page", label: "Patients" }]}>
+    <DashboardLayout breadcrumb={[{ type: "page", label: "Pasien" }]}>
       <PatientListPage />
     </DashboardLayout>
   );

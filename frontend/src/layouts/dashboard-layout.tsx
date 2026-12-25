@@ -1,3 +1,4 @@
+import { CalendarDays } from "lucide-react";
 import { AppSidebar } from "@/components/app-sidebar";
 import {
   Breadcrumb,
@@ -29,12 +30,12 @@ export function DashboardLayout({
   breadcrumb = [],
 }: DashboardLayoutProps) {
   return (
-    <div className="flex h-screen">
+    <div className="flex min-h-screen">
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b">
-            <div className="flex items-center gap-2 px-3">
+          <header className="flex h-16 bg-white justify-between shrink-0 items-center gap-2 border-b">
+            <div className="flex items-center gap-2 px-4">
               <SidebarTrigger />
               <Separator orientation="vertical" className="mr-2 h-4" />
               <Breadcrumb>
@@ -63,8 +64,9 @@ export function DashboardLayout({
                 </BreadcrumbList>
               </Breadcrumb>
             </div>
+          <div className="mr-5 flex items-center gap-2 text-xs font-medium text-muted-foreground"><CalendarDays className="size-4 text-primary"/>{new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'})}</div>
           </header>
-          <div className="flex flex-1 flex-col gap-4 p-4">{children}</div>
+          <div className="clinic-body">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </div>

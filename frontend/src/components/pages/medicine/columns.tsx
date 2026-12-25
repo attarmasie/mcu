@@ -7,23 +7,23 @@ import { MedicineActions } from "./medicine-actions";
 export const columns: ColumnDef<Medicine>[] = [
   {
     accessorKey: "name",
-    header: "Name",
+    header: "Nama",
   },
   {
     accessorKey: "code",
-    header: "Code",
+    header: "Kode",
   },
   {
     accessorKey: "strength",
-    header: "Strength",
+    header: "Kekuatan",
   },
   {
     accessorKey: "dosage_form",
-    header: "Dosage Form",
+    header: "Bentuk obat",
   },
   {
     id: "stock",
-    header: "Stock",
+    header: "Stok",
     cell: ({ row }) => {
       const { current_stock, minimum_stock } = row.original;
       const isLowStock = current_stock <= minimum_stock;
@@ -48,8 +48,8 @@ export const columns: ColumnDef<Medicine>[] = [
   },
   {
     accessorKey: "is_prescription_required",
-    header: "Prescription",
-    cell: ({ row }) => (row.original.is_prescription_required ? "Yes" : "No"),
+    header: "Resep",
+    cell: ({ row }) => (row.original.is_prescription_required ? "Ya" : "Tidak"),
   },
   {
     accessorKey: "status",

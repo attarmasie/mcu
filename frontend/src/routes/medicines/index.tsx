@@ -4,13 +4,13 @@ import { protectedRoute } from "@/middleware/helper/presets";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/medicines/")({
-  beforeLoad: protectedRoute({ endpoint: "/medicine", method: "GET" }),
+  beforeLoad: protectedRoute({ endpoint: "/medicines", method: "GET" }),
   component: RouteComponent,
 });
 
 function RouteComponent() {
   return (
-    <DashboardLayout breadcrumb={[{ type: "page", label: "Medicine" }]}>
+    <DashboardLayout breadcrumb={[{ type: "page", label: "Obat" }]}>
       <MedicineListPage />
     </DashboardLayout>
   );

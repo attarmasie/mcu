@@ -16,8 +16,8 @@ export function UsersListPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Users</h1>
+      <div className="flex flex-wrap gap-3 items-center justify-between">
+        <h1 className="text-2xl font-bold">Pengguna</h1>
         <UserFormDialog />
       </div>
 

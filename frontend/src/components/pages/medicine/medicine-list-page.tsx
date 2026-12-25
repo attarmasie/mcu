@@ -12,13 +12,13 @@ import { AlertTriangle } from "lucide-react";
 import { MedicineFormDialog } from "./medicine-form-dialog";
 
 const filterConfigs = [
-  createFilterConfig("status", "All Status", MedicineStatusParamParameter),
+  createFilterConfig("status", "Semua status", MedicineStatusParamParameter),
   createFilterConfig(
     "dosage_form",
-    "All Dosage Forms",
+    "Semua bentuk obat",
     MedicineDosageFormParamParameter,
   ),
-  createFilterConfig("is_prescription_required", "All Prescription Types", {
+  createFilterConfig("is_prescription_required", "Semua jenis resep", {
     true: "Prescription Required",
     false: "Over The Counter",
   }),
@@ -59,8 +59,8 @@ export function MedicineListPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Medicines</h1>
+      <div className="flex flex-wrap gap-3 items-center justify-between">
+        <h1 className="text-2xl font-bold">Persediaan obat</h1>
         <MedicineFormDialog />
       </div>
 
@@ -70,7 +70,6 @@ export function MedicineListPage() {
           <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="text-sm font-semibold text-destructive">
-      <MonthlyExport />
               {lowStockMedicines.length} obat dengan stok rendah
             </p>
             <p className="text-xs text-destructive/80">
@@ -89,7 +88,7 @@ export function MedicineListPage() {
         isLoading={isLoading}
         searchValue={search}
         onSearchChange={handleSearchChange}
-        searchPlaceholder="Search name, code..."
+        searchPlaceholder="Cari nama atau kode obat"
         filters={filterConfigs}
         filterValues={filters}
         onFilterChange={handleFilterChange}

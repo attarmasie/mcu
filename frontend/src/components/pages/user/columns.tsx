@@ -20,7 +20,7 @@ function formatRole(role: string | undefined): string {
   if (!role) return "-";
   const roleMap: Record<string, string> = {
     admin: "Admin",
-    doctor: "Doctor",
+    doctor: "Dokter",
     operator: "Operator",
   };
   return roleMap[role] || role;
@@ -29,7 +29,7 @@ function formatRole(role: string | undefined): string {
 export const columns: ColumnDef<User>[] = [
   {
     accessorKey: "name",
-    header: "Full Name",
+    header: "Nama lengkap",
   },
   {
     accessorKey: "email",
@@ -37,7 +37,7 @@ export const columns: ColumnDef<User>[] = [
   },
   {
     accessorKey: "role",
-    header: "Role",
+    header: "Peran",
     cell: ({ row }) => (
       <Badge variant={getRoleBadgeVariant(row.original.role)}>
         {formatRole(row.original.role)}
@@ -49,7 +49,7 @@ export const columns: ColumnDef<User>[] = [
     header: "Status",
     cell: ({ row }) => (
       <Badge variant={row.original.is_active ? "default" : "secondary"}>
-        {row.original.is_active ? "Active" : "Inactive"}
+        {row.original.is_active ? "Aktif" : "Nonaktif"}
       </Badge>
     ),
   },

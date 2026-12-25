@@ -165,9 +165,9 @@ export function MedicineBatchesDialog({ medicine, open, onOpenChange }: Medicine
                   <tr>
                     <th className="p-2 text-left">Batch</th>
                     <th className="p-2 text-left">Expiration</th>
-                    <th className="p-2 text-left">Stock</th>
+                    <th className="p-2 text-left">Stok</th>
                     <th className="p-2 text-left">Min Stock</th>
-                    <th className="p-2 text-left">Unit</th>
+                    <th className="p-2 text-left">Satuan</th>
                     <th className="p-2 text-left">Status</th>
                     <th className="p-2 text-left">Updated</th>
                     <th className="p-2 text-right">Actions</th>
@@ -239,9 +239,9 @@ export function MedicineBatchesDialog({ medicine, open, onOpenChange }: Medicine
                     <th className="p-2 text-left">Time</th>
                     <th className="p-2 text-left">Source</th>
                     <th className="p-2 text-left">Change</th>
-                    <th className="p-2 text-left">Stock</th>
+                    <th className="p-2 text-left">Stok</th>
                     <th className="p-2 text-left">Batch</th>
-                    <th className="p-2 text-left">Notes</th>
+                    <th className="p-2 text-left">Catatan</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -315,11 +315,11 @@ function BatchForm({
         <Input type="date" value={form.expiration_date} onChange={(e) => onChange({ ...form, expiration_date: e.target.value })} />
       </div>
       <div className="space-y-2">
-        <Label>Stock</Label>
+        <Label>Stok</Label>
         <Input type="number" min={0} value={form.stock} onChange={(e) => onChange({ ...form, stock: e.target.value })} />
       </div>
       <div className="space-y-2">
-        <Label>Unit</Label>
+        <Label>Satuan</Label>
         <Input value={form.unit} onChange={(e) => onChange({ ...form, unit: e.target.value })} />
       </div>
     </div>

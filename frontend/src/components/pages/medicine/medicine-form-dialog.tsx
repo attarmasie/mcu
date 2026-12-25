@@ -73,12 +73,12 @@ export function MedicineFormDialog() {
       <DialogTrigger asChild>
         <Button>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add Medicine
+          Tambah obat
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Add New Medicine</DialogTitle>
+          <DialogTitle>Tambah obat</DialogTitle>
           <DialogDescription>
             Fill in the form below to add a new medicine. Fields marked with *
             are required.
@@ -93,7 +93,7 @@ export function MedicineFormDialog() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Name *</FormLabel>
+                    <FormLabel>Nama *</FormLabel>
                     <FormControl>
                       <Input placeholder="Paracetamol" {...field} />
                     </FormControl>
@@ -107,7 +107,7 @@ export function MedicineFormDialog() {
                 name="code"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Code *</FormLabel>
+                    <FormLabel>Kode *</FormLabel>
                     <FormControl>
                       <Input placeholder="MED12345" {...field} />
                     </FormControl>
@@ -121,7 +121,7 @@ export function MedicineFormDialog() {
                 name="dosage_form"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Dosage Form *</FormLabel>
+                    <FormLabel>Bentuk obat *</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -146,7 +146,7 @@ export function MedicineFormDialog() {
                 name="strength"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Strength</FormLabel>
+                    <FormLabel>Kekuatan</FormLabel>
                     <FormControl>
                       <Input placeholder="500 mg" {...field} />
                     </FormControl>
@@ -160,7 +160,7 @@ export function MedicineFormDialog() {
                 name="minimum_stock"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Minimum Stock *</FormLabel>
+                    <FormLabel>Stok minimum *</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -199,7 +199,7 @@ export function MedicineFormDialog() {
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Notes</FormLabel>
+                  <FormLabel>Catatan</FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="Add any relevant notes..."
@@ -217,10 +217,10 @@ export function MedicineFormDialog() {
                 variant="outline"
                 onClick={() => handleOpenChange(false)}
               >
-                Cancel
+                Batal
               </Button>
               <Button type="submit" disabled={isCreating}>
-                {isCreating ? "Adding..." : "Add Medicine"}
+                {isCreating ? "Adding..." : "Tambah obat"}
               </Button>
             </DialogFooter>
           </form>

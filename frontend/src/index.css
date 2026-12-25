@@ -1,3 +1,4 @@
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -120,4 +121,110 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+:root{
+ --background:#fff;--foreground:#152f3a;--primary:#00756a;--primary-foreground:#fff;
+ --secondary:#e7f4f2;--secondary-foreground:#075f59;--accent:#e2f3ef;--accent-foreground:#075f59;
+ --muted:#f1f5f7;--muted-foreground:#586c78;--border:#e0e8eb;--input:#ccd9dd;--ring:#008679;
+ --sidebar:#103e42;--sidebar-foreground:#e0eeee;--sidebar-accent:#235357;--sidebar-accent-foreground:white;--sidebar-border:#285256;
+ --radius:.7rem;--card-foreground:var(--foreground);--popover-foreground:var(--foreground);
+}
+body{font-family:"Plus Jakarta Sans Variable",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button:not(:disabled),select{cursor:pointer}
+[data-slot=button]{font-weight:650}
+[data-slot=button][data-variant=default]{box-shadow:0 2px 3px #0756491c}
+.login-page{display:grid;grid-template-columns:1.02fr 1fr;min-height:100svh;padding:20px}
+.login-art{position:relative;background:#bfe8de url('/attarmasi.webp') center 60%/cover;border-radius:26px;min-height:630px;overflow:hidden;color:#103f40}
+.login-art>div{padding:clamp(34px,5vw,92px);background:linear-gradient(#ceeee6b0,transparent)}
+.login-art span,.eyebrow,[data-slot=sidebar-group-label]{font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+.login-art h2{font-size:clamp(32px,3.5vw,64px);font-weight:750;letter-spacing:-.055em}
+.login-side{display:grid;place-items:center;padding:3rem}
+.login-panel{max-width:384px;width:100%}
+.login-panel h1{font-size:clamp(28px,2.5vw,38px);line-height:1.22;font-weight:740;letter-spacing:-.045em;margin-top:3.5rem}
+.login-input{position:relative;display:flex;align-items:center}
+.login-input input{height:48px;padding:0 44px;font-size:15px}
+.login-input svg{width:19px;color:#617984;stroke-width:1.75}
+.login-input>svg{position:absolute;left:15px}
+.login-input button{position:absolute;right:0;width:44px;height:44px;display:grid;place-items:center}
+[data-slot=sidebar-container] [data-slot=sidebar-header]{padding:24px 18px}
+[data-slot=sidebar-header]{padding:18px}
+[data-slot=sidebar-group]{padding:16px}
+[data-slot=sidebar-group-label]{color:#9ac2c2;padding:0 14px;margin-bottom:8px;font-size:10px}
+[data-slot=sidebar-menu]{gap:6px}
+[data-slot=sidebar-menu-button]{min-height:46px;padding:0 14px;gap:13px;border-radius:11px;font-weight:550}
+[data-slot=sidebar-menu-button]>svg{width:19px;height:19px;stroke-width:1.8}
+[data-slot=sidebar-menu-button][data-active=true]{background:#ccf5e8;color:#09564f;font-weight:750}
+[data-slot=sidebar-footer]{border-top:1px solid var(--sidebar-border);padding:16px 8px}
+[data-slot=sidebar-footer] [data-slot=avatar-fallback]{background:#c1ece4;color:#135657;font-weight:750}
+[data-collapsible=icon] :is([data-slot=sidebar-group],[data-slot=sidebar-header]){padding:18px 8px}
+[data-collapsible=icon] [data-slot=sidebar-menu-button]{min-height:32px}
+[data-slot=sidebar-inset]{background:#f4f8f9;min-width:0}
+.clinic-body{max-width:1580px;width:100%;margin:0 auto;padding:clamp(16px,2.3vw,36px)}
+.clinic-body>div:not(.clinic-home){padding:0;gap:20px}
+.clinic-body h1{letter-spacing:-.04em;font-size:clamp(24px,2.25vw,34px);font-weight:750;line-height:1.22}
+.clinic-home,.dashboard-grid,.metric-grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.welcome{isolation:isolate;position:relative;overflow:hidden;display:grid;justify-items:start;gap:20px;border-radius:20px;background:#dff4ee;color:#103f40;padding:26px 32px}
+.welcome::before{content:"";position:absolute;inset:0 0 0 auto;width:56%;z-index:-1;background:linear-gradient(90deg,#dff4ee,transparent 42%),url('/attarmasi.webp') center 64%/cover}
+.welcome p{font-size:14px;color:#375d60}
+.eyebrow{color:#006c60}
+.welcome a{background:var(--primary);color:white;padding:11px 16px;border-radius:10px;font-weight:650;font-size:13px}
+.welcome a:hover{background:#005b53}
+.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clinic-metric,[data-slot=card],.directory,.clinic-body>div>section:not(.welcome){background:white;border:1px solid var(--border);box-shadow:0 3px 7px #103e4205;border-radius:16px;min-width:0}
+.clinic-metric{display:flex;gap:16px;align-items:center;padding:20px;transition:border-color .15s}
+.clinic-metric:hover{border-color:#5ab5a7}
+.metric-icon{display:grid;place-items:center;border-radius:15px;width:50px;height:50px;flex:none;color:#00756a;background:#d9f5ed}
+.clinic-metric:nth-child(2) .metric-icon{color:#315eba;background:#e5efff}
+.clinic-metric:nth-child(3) .metric-icon{color:#925619;background:#fff1d7}
+.clinic-metric strong,.ring-chart strong{font-size:28px;letter-spacing:-.04em;line-height:1.3;color:var(--foreground)}
+.clinic-metric p{font-size:13px;font-weight:600;color:var(--muted-foreground);margin-bottom:3px}
+[data-slot=card]{gap:18px;padding-block:22px}
+[data-slot=card-title]{font-size:16px;font-weight:720;letter-spacing:-.026em;line-height:1.4}
+[data-slot=card-title] svg:not(.text-amber-500,.text-red-500){color:var(--primary)}
+[data-slot=card-description]{font-size:13px}
+[data-slot=card-content],[data-slot=card-header]{padding-inline:20px;min-width:0}
+.period-switch{display:flex;background:#f0f4f6;border-radius:10px;padding:4px;font-size:13px;font-weight:650;color:var(--muted-foreground)}
+.period-switch button{flex:1;padding:8px;border-radius:8px}
+.period-switch button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #1f4c5020;color:#07695e}
+.visit-chart{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:26px}
+.ring-chart{width:118px;aspect-ratio:1;padding:13px;border-radius:50%}
+.ring-chart>div{display:flex;flex-direction:column;align-items:center;justify-content:center;background:white;border-radius:50%;height:100%;font-size:12px;color:var(--muted-foreground)}
+.visit-state{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:650;background:#e0f6ec;color:#086451}
+.visit-state:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.visit-state.scheduled{background:#e5efff;color:#315ba3}.visit-state.cancelled{background:#fcebe8;color:#9e3828}
+.directory{overflow:hidden}
+.directory>div:first-child:not([data-slot]){padding:18px;gap:10px}
+[data-slot=table-head]{height:43px;background:#f3f7f8;font-weight:670;color:#48616d;font-size:12px;padding-inline:12px}
+[data-slot=table-cell]{padding:13px 12px;font-size:13px}
+.directory :is(th,td):first-child{padding-left:20px}
+.directory td{height:62px}
+.directory td:last-child{position:sticky;right:0;background:white}
+.directory tbody tr:hover td{background:#f3fbfa}
+[data-slot=dialog-content]{max-height:92dvh;overflow:auto;border-radius:18px}
+[data-slot=dialog-title]{font-weight:750;letter-spacing:-.025em}
+[data-slot=dialog-header]{border-bottom:1px solid var(--border);padding-bottom:18px}
+[data-slot=dialog-footer]{border-top:1px solid var(--border);padding-top:16px}
+[data-slot=dialog-content] :is([data-slot=input],[data-slot=select-trigger]){min-height:40px}
+@media(min-width:1150px){.dashboard-grid{grid-template-columns:minmax(0,1.6fr) minmax(355px,1fr)}}
+@media(max-width:1100px){
+ .metric-grid{gap:10px}.clinic-metric{padding:15px;gap:10px}.clinic-metric>svg{display:none}.metric-icon{width:40px;height:40px}
+ .welcome::before{width:50%;background-image:linear-gradient(90deg,#dff4ee,transparent 70%),url('/attarmasi.webp')}
+ .welcome p{max-width:295px}
+}
+@media(max-width:850px){
+ .login-page{display:block;padding:0}.login-art{min-height:0;height:clamp(160px,29svh,290px);background-position:center 68%;border-radius:0 0 26px 26px}.login-art>div{display:none}
+ .login-side{padding:32px 24px}.login-panel h1{margin-top:26px}
+}
+@media(max-width:760px){
+ .welcome{padding:22px 18px;gap:16px}.welcome p{max-width:190px;font-size:13px}.welcome::before{width:58%;background-position:40% 64%}
+ .clinic-home,.dashboard-grid{gap:14px}.metric-grid{gap:6px}
+ .clinic-metric{flex-direction:column;align-items:start;padding:12px 9px;gap:8px;border-radius:12px}.clinic-metric p{font-size:11px;line-height:1.4;min-height:32px;overflow-wrap:anywhere}.clinic-metric strong{font-size:22px}.metric-icon{width:34px;height:34px;border-radius:10px}.metric-icon svg{width:19px}
+ [data-slot=card-content],[data-slot=card-header]{padding-inline:14px}
+ .clinic-body>div>div:first-child{flex-wrap:wrap;gap:12px}
+ .directory>div:first-child:not([data-slot]){padding:12px}
+ .directory select{flex:1;min-width:0}
+ .directory>div>div.relative{min-width:100%;max-width:none}
+ [data-slot=dialog-content]{width:calc(100% - 20px)!important;padding:18px}
+ [data-slot=dialog-content] .grid:is(.grid-cols-2,.grid-cols-3,.grid-cols-4){grid-template-columns:minmax(0,1fr)}
+ [data-slot=dialog-content] .col-span-2{grid-column:span 1}
 }

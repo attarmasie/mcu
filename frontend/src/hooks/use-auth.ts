@@ -16,7 +16,7 @@ export const useAuth = () => {
   const login = useLogin({
     mutation: {
       onMutate: async () => {
-        const toastId = toast.loading("Logging in...");
+        const toastId = toast.loading("Sedang masuk…");
         return { toastId };
       },
       onSuccess: async (data: AuthResponse, _variables, context) => {
@@ -33,7 +33,7 @@ export const useAuth = () => {
           staleTime: Infinity,
         });
 
-        toast.success("Login successful!");
+        toast.success("Berhasil masuk");
         navigate({ to: "/dashboard" });
       },
       onError: (error, _, context) => {
@@ -41,10 +41,10 @@ export const useAuth = () => {
         const axiosError = error as AxiosError;
         if (axiosError.response) {
           toast.error(
-            `Login failed: ${(axiosError.response.data as any).message || axiosError.message}`
+            `Gagal masuk: ${(axiosError.response.data as any).message || axiosError.message}`
           );
         } else {
-          toast.error(`Login failed: ${axiosError.message}`);
+          toast.error(`Gagal masuk: ${axiosError.message}`);
         }
       },
     },

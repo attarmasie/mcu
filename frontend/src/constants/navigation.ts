@@ -5,15 +5,7 @@ import {
   canAccessRoute,
   ROUTE_PERMISSIONS,
 } from "@/generated/rbac";
-import {
-  Users,
-  Accessibility,
-  Settings,
-  BarChart,
-  Package,
-  Home,
-  ClipboardPlus,
-} from "lucide-react";
+import { Users, UsersRound, LayoutDashboard, Pill, Stethoscope } from "lucide-react";
 
 export interface NavigationItem {
   title: string;
@@ -35,62 +27,11 @@ export interface NavigationItem {
  * Edit this directly to customize your sidebar
  */
 export const NAVIGATION: NavigationItem[] = [
-  {
-    title: "Dashboard",
-    url: "/dashboard",
-    icon: Home,
-    checkPath: "/users",
-  },
-  {
-    title: "Users",
-    url: "/users",
-    icon: Users,
-    checkPath: "/users", // Check if user can access /users
-    // items: [
-    //   {
-    //     title: "All Users",
-    //     url: "/users",
-    //     checkPath: "/users",
-    //     checkMethod: "GET",
-    //   },
-    //   {
-    //     title: "Create User",
-    //     url: "/users/create",
-    //     checkPath: "/users",
-    //     checkMethod: "POST",
-    //   },
-    // ],
-  },
-  {
-    title: "Patients",
-    url: "/patients",
-    icon: Accessibility,
-    checkPath: "/patients",
-  },
-  {
-    title: "Medicines",
-    url: "/medicines",
-    icon: Package,
-    checkPath: "/medicines",
-  },
-  {
-    title: "Patient Checkups",
-    url: "/patient-checkups",
-    icon: ClipboardPlus,
-    checkPath: "/patient-checkups",
-  },
-  {
-    title: "Analytics",
-    url: "/analytics",
-    icon: BarChart,
-    checkPath: "/analytics",
-  },
-  {
-    title: "Settings",
-    url: "/settings",
-    icon: Settings,
-    checkPath: "/settings",
-  },
+ {title:"Beranda", url:"/dashboard", icon:LayoutDashboard, checkPath:"/dashboard/stats"},
+ {title:"Pasien", url:"/patients", icon:UsersRound, checkPath:"/patients"},
+ {title:"Pemeriksaan", url:"/patient-checkups", icon:Stethoscope, checkPath:"/patient-checkups"},
+ {title:"Obat", url:"/medicines", icon:Pill, checkPath:"/medicines"},
+ {title:"Pengguna", url:"/users", icon:Users, checkPath:"/users"},
 ];
 
 // ============================================================================

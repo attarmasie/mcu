@@ -10,7 +10,7 @@ import { usePatientCheckupList } from "@/hooks/use-patient-checkup";
 const filterConfigs = [
   createFilterConfig(
     "status",
-    "All Status",
+    "Semua status",
     PatientCheckupStatusParamParameter,
   ),
 ];
@@ -40,8 +40,8 @@ export function PatientCheckupListPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Patient Checkups</h1>
+      <div className="flex flex-wrap gap-3 items-center justify-between">
+        <h1 className="text-2xl font-bold">Pemeriksaan pasien</h1>
         <PatientCheckupFormDialog />
       </div>
 
@@ -55,7 +55,7 @@ export function PatientCheckupListPage() {
         isLoading={isLoading}
         searchValue={search}
         onSearchChange={handleSearchChange}
-        searchPlaceholder="Search patient name, complaint, diagnosis, notes..."
+        searchPlaceholder="Cari pasien, keluhan, diagnosis, atau catatan"
         filters={filterConfigs}
         filterValues={filters}
         onFilterChange={handleFilterChange}

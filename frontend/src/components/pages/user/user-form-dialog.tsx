@@ -67,12 +67,12 @@ export function UserFormDialog() {
       <DialogTrigger asChild>
         <Button>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add User
+          Tambah pengguna
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add New User</DialogTitle>
+          <DialogTitle>Tambah pengguna</DialogTitle>
           <DialogDescription>
             Create a new user account. Fields marked with * are required.
           </DialogDescription>
@@ -85,7 +85,7 @@ export function UserFormDialog() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name *</FormLabel>
+                  <FormLabel>Nama *</FormLabel>
                   <FormControl>
                     <Input placeholder="John Doe" {...field} />
                   </FormControl>
@@ -117,7 +117,7 @@ export function UserFormDialog() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password *</FormLabel>
+                  <FormLabel>Kata sandi *</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -135,11 +135,11 @@ export function UserFormDialog() {
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role *</FormLabel>
+                  <FormLabel>Peran *</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select role" />
+                        <SelectValue placeholder="Pilih peran" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -161,10 +161,10 @@ export function UserFormDialog() {
                 variant="outline"
                 onClick={() => handleOpenChange(false)}
               >
-                Cancel
+                Batal
               </Button>
               <Button type="submit" disabled={isCreating}>
-                {isCreating ? "Creating..." : "Create User"}
+                {isCreating ? "Creating..." : "Simpan pengguna"}
               </Button>
             </DialogFooter>
           </form>

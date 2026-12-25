@@ -101,16 +101,15 @@ export function PatientFormDialog({
         {trigger ?? (
           <Button type="button">
             <Plus className="mr-2 h-4 w-4" />
-            Add Patient
+            Tambah pasien
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Add New Patient</DialogTitle>
+          <DialogTitle>Tambah pasien</DialogTitle>
           <DialogDescription>
-            Fill in the patient information below. Fields marked with * are
-            required.
+            Lengkapi data pasien. Kolom bertanda * wajib diisi.
           </DialogDescription>
         </DialogHeader>
 
@@ -129,7 +128,7 @@ export function PatientFormDialog({
                 name="full_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name *</FormLabel>
+                    <FormLabel>Nama lengkap *</FormLabel>
                     <FormControl>
                       <Input placeholder="John Doe" {...field} />
                     </FormControl>
@@ -143,7 +142,7 @@ export function PatientFormDialog({
                 name="date_of_birth"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Date of Birth *</FormLabel>
+                    <FormLabel>Tanggal lahir *</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
                     </FormControl>
@@ -157,11 +156,11 @@ export function PatientFormDialog({
                 name="gender"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Gender *</FormLabel>
+                    <FormLabel>Jenis kelamin *</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select gender" />
+                          <SelectValue placeholder="Pilih jenis kelamin" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -182,11 +181,11 @@ export function PatientFormDialog({
                 name="patient_type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Patient Type *</FormLabel>
+                    <FormLabel>Tipe pasien *</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select type" />
+                          <SelectValue placeholder="Pilih tipe" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -207,7 +206,7 @@ export function PatientFormDialog({
                 name="phone_number"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone Number *</FormLabel>
+                    <FormLabel>Telepon *</FormLabel>
                     <FormControl>
                       <Input placeholder="+62812345678" {...field} />
                     </FormControl>
@@ -242,7 +241,7 @@ export function PatientFormDialog({
                 name="medical_record_number"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Medical Record Number</FormLabel>
+                    <FormLabel>Nomor rekam medis</FormLabel>
                     <FormControl>
                       <Input placeholder="MR-2024-001" {...field} />
                     </FormControl>
@@ -256,11 +255,11 @@ export function PatientFormDialog({
                 name="blood_type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Blood Type</FormLabel>
+                    <FormLabel>Golongan darah</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select blood type" />
+                          <SelectValue placeholder="Pilih golongan darah" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -282,10 +281,10 @@ export function PatientFormDialog({
               name="allergies"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Allergies</FormLabel>
+                  <FormLabel>Alergi</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="List any known allergies..."
+                      placeholder="Tuliskan alergi yang diketahui"
                       {...field}
                     />
                   </FormControl>
@@ -313,9 +312,9 @@ export function PatientFormDialog({
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Address</FormLabel>
+                  <FormLabel>Alamat</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Full address..." {...field} />
+                    <Textarea placeholder="Alamat lengkap" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -329,7 +328,7 @@ export function PatientFormDialog({
                 name="emergency_contact_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Emergency Contact Name</FormLabel>
+                    <FormLabel>Nama kontak darurat</FormLabel>
                     <FormControl>
                       <Input placeholder="Jane Doe" {...field} />
                     </FormControl>
@@ -343,7 +342,7 @@ export function PatientFormDialog({
                 name="emergency_contact_phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Emergency Contact Phone</FormLabel>
+                    <FormLabel>Telepon darurat</FormLabel>
                     <FormControl>
                       <Input placeholder="+62812345679" {...field} />
                     </FormControl>
@@ -359,10 +358,10 @@ export function PatientFormDialog({
                 variant="outline"
                 onClick={() => handleOpenChange(false)}
               >
-                Cancel
+                Batal
               </Button>
               <Button type="submit" disabled={isCreating}>
-                {isCreating ? "Creating..." : "Create Patient"}
+                {isCreating ? "Creating..." : "Simpan pasien"}
               </Button>
             </DialogFooter>
           </form>

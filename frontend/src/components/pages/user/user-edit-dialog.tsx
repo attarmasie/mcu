@@ -89,7 +89,7 @@ export function UserEditDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Edit User</DialogTitle>
+          <DialogTitle>Ubah pengguna</DialogTitle>
           <DialogDescription>
             Update the user information below. Leave password empty to keep the
             current password.
@@ -103,7 +103,7 @@ export function UserEditDialog({
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name *</FormLabel>
+                  <FormLabel>Nama lengkap *</FormLabel>
                   <FormControl>
                     <Input placeholder="John Doe" {...field} />
                   </FormControl>
@@ -135,7 +135,7 @@ export function UserEditDialog({
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>New Password</FormLabel>
+                  <FormLabel>Kata sandi baru</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -153,11 +153,11 @@ export function UserEditDialog({
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role *</FormLabel>
+                  <FormLabel>Peran *</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select role" />
+                        <SelectValue placeholder="Pilih peran" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -200,10 +200,10 @@ export function UserEditDialog({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                Batal
               </Button>
               <Button type="submit" disabled={isUpdating}>
-                {isUpdating ? "Saving..." : "Save Changes"}
+                {isUpdating ? "Saving..." : "Simpan perubahan"}
               </Button>
             </DialogFooter>
           </form>

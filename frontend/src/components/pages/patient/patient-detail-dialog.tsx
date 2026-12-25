@@ -124,17 +124,17 @@ export function PatientDetailDialog({
             <div className="grid grid-cols-2 gap-4">
               <DetailItem
                 icon={Calendar}
-                label="Date of Birth"
+                label="Tanggal lahir"
                 value={formatDate(patient.date_of_birth)}
               />
               <DetailItem
                 icon={Droplet}
-                label="Blood Type"
+                label="Golongan darah"
                 value={patient.blood_type || "-"}
               />
               <DetailItem
                 icon={Phone}
-                label="Phone Number"
+                label="Telepon"
                 value={
                   patient.phone_number ? (
                     <PhoneLink phone={patient.phone_number} />
@@ -157,7 +157,7 @@ export function PatientDetailDialog({
             {patient.address && (
               <DetailItem
                 icon={MapPin}
-                label="Address"
+                label="Alamat"
                 value={patient.address}
                 className="col-span-2"
               />
@@ -174,12 +174,12 @@ export function PatientDetailDialog({
             <div className="grid grid-cols-2 gap-4">
               <DetailItem
                 icon={FileText}
-                label="Medical Record Number"
+                label="Nomor rekam medis"
                 value={patient.medical_record_number || "-"}
               />
               <DetailItem
                 icon={Droplet}
-                label="Blood Type"
+                label="Golongan darah"
                 value={patient.blood_type || "-"}
               />
             </div>
@@ -189,7 +189,7 @@ export function PatientDetailDialog({
                   <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
-                      Allergies
+                      Alergi
                     </p>
                     <p className="text-sm text-amber-700 dark:text-amber-300">
                       {patient.allergies}

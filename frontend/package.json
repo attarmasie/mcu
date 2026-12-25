@@ -12,6 +12,7 @@
     "generate:rbac": "tsx cmd/generate-rbac.ts ../contracts/openapi.bundled.yaml src/generated/rbac.ts"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@opentelemetry/api": "latest",
     "@opentelemetry/exporter-trace-otlp-http": "latest",

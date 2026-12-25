@@ -52,15 +52,15 @@ export function PatientCheckupDetailDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <div className="text-muted-foreground">Patient</div>
+              <div className="text-muted-foreground">Pasien</div>
               <div>{checkup.patient_name || checkup.patient_id}</div>
             </div>
             <div>
-              <div className="text-muted-foreground">Doctor</div>
+              <div className="text-muted-foreground">Dokter</div>
               <div>{checkup.doctor_name || "-"}</div>
             </div>
             <div>
-              <div className="text-muted-foreground">Symptoms</div>
+              <div className="text-muted-foreground">Gejala</div>
               <div>{checkup.symptoms?.join(", ") || "-"}</div>
             </div>
             <div>
@@ -106,8 +106,8 @@ export function PatientCheckupDetailDialog({
                     <tr>
                       <th className="text-left p-2">Medicine</th>
                       <th className="text-left p-2">Qty</th>
-                      <th className="text-left p-2">Dosage</th>
-                      <th className="text-left p-2">Frequency</th>
+                      <th className="text-left p-2">Dosis</th>
+                      <th className="text-left p-2">Frekuensi</th>
                       <th className="text-left p-2">Duration</th>
                     </tr>
                   </thead>

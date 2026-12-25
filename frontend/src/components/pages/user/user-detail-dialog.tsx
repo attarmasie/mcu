@@ -60,7 +60,7 @@ function formatRole(role: string | undefined): string {
   if (!role) return "-";
   const roleMap: Record<string, string> = {
     admin: "Admin",
-    doctor: "Doctor",
+    doctor: "Dokter",
     operator: "Operator",
   };
   return roleMap[role] || role;
@@ -85,7 +85,7 @@ export function UserDetailDialog({
                 {formatRole(user.role)}
               </Badge>
               <Badge variant={user.is_active ? "default" : "secondary"}>
-                {user.is_active ? "Active" : "Inactive"}
+                {user.is_active ? "Aktif" : "Nonaktif"}
               </Badge>
             </div>
           </div>
@@ -100,7 +100,7 @@ export function UserDetailDialog({
             <div className="grid grid-cols-1 gap-4">
               <DetailItem
                 icon={UserIcon}
-                label="Full Name"
+                label="Nama lengkap"
                 value={user.name}
               />
               <DetailItem
@@ -110,7 +110,7 @@ export function UserDetailDialog({
               />
               <DetailItem
                 icon={Shield}
-                label="Role"
+                label="Peran"
                 value={formatRole(user.role)}
               />
             </div>

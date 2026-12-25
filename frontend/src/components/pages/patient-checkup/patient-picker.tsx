@@ -47,7 +47,7 @@ export function PatientPicker({
         >
           {selected.data?.data
             ? label(selected.data.data)
-            : value || "Search patient"}
+            : value || "Cari pasien"}
         </Button>
         {allowCreate && <PatientFormDialog onCreated={pick} />}
       </div>
@@ -56,7 +56,7 @@ export function PatientPicker({
           <Input
             autoFocus
             aria-label="Search patient by name"
-            placeholder="Search by name or MRN"
+            placeholder="Cari nama atau nomor RM"
             value={search}
             onKeyDown={(e) => {
               if (e.key === "Enter") e.preventDefault();
@@ -71,7 +71,7 @@ export function PatientPicker({
           ) : results.isError ? (
             "Could not load patients"
           ) : !results.data?.data?.length ? (
-            "No patients found"
+            "Pasien tidak ditemukan"
           ) : (
             <div className="max-h-44 overflow-y-auto">
               {results.data.data.map((p) => (
@@ -94,7 +94,7 @@ export function PatientPicker({
                 disabled={page === 1}
                 onClick={() => setPage(page - 1)}
               >
-                Previous
+                Sebelumnya
               </Button>
               <Button
                 type="button"
@@ -102,7 +102,7 @@ export function PatientPicker({
                 disabled={page * 10 >= (results.data?.meta?.total ?? 0)}
                 onClick={() => setPage(page + 1)}
               >
-                Next
+                Berikutnya
               </Button>
             </div>
           )}

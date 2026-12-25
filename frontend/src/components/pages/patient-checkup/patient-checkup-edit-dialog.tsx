@@ -253,7 +253,7 @@ export function PatientCheckupEditDialog({
     >
       <DialogContent className="w-[84vw]! max-w-6xl! max-h-[80vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Edit Patient Checkup</DialogTitle>
+          <DialogTitle>Ubah pemeriksaan</DialogTitle>
           <DialogDescription>
             Update symptoms, diagnosis, and prescribed medicines.
           </DialogDescription>
@@ -266,7 +266,7 @@ export function PatientCheckupEditDialog({
               name="patient_id"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Patient *</FormLabel>
+                  <FormLabel>Pasien *</FormLabel>
                   <PatientPicker
                     allowCreate
                     value={field.value}
@@ -297,7 +297,7 @@ export function PatientCheckupEditDialog({
                   name="visit_date"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Visit Date *</FormLabel>
+                      <FormLabel>Tanggal kunjungan *</FormLabel>
                       <FormControl>
                         <Input type="datetime-local" {...field} />
                       </FormControl>
@@ -318,7 +318,7 @@ export function PatientCheckupEditDialog({
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select status" />
+                            <SelectValue placeholder="Pilih status" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -340,7 +340,7 @@ export function PatientCheckupEditDialog({
                 name="chief_complaint"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Chief Complaint *</FormLabel>
+                    <FormLabel>Keluhan utama *</FormLabel>
                     <FormControl>
                       <Textarea {...field} />
                     </FormControl>
@@ -354,7 +354,7 @@ export function PatientCheckupEditDialog({
                 name="symptoms"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Symptoms *</FormLabel>
+                    <FormLabel>Gejala *</FormLabel>
                     <FormControl>
                       <Input placeholder="demam, batuk, pusing" {...field} />
                     </FormControl>
@@ -435,7 +435,7 @@ export function PatientCheckupEditDialog({
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select blood type" />
+                            <SelectValue placeholder="Pilih golongan darah" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -458,7 +458,7 @@ export function PatientCheckupEditDialog({
                       <FormLabel>Allergies (Update Patient)</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="List any known allergies..."
+                          placeholder="Tuliskan alergi yang diketahui"
                           {...field}
                           value={field.value ?? ""}
                         />
@@ -471,7 +471,7 @@ export function PatientCheckupEditDialog({
 
               <div className="space-y-3 rounded-md border p-3">
                 <div className="flex items-center justify-between">
-                  <div className="font-medium">Medicines</div>
+                  <div className="font-medium">Obat</div>
                   <Button
                     type="button"
                     variant="outline"
@@ -489,7 +489,7 @@ export function PatientCheckupEditDialog({
                     }
                   >
                     <Plus className="mr-1 h-4 w-4" />
-                    Add Medicine
+                    Tambah obat
                   </Button>
                 </div>
 
@@ -525,7 +525,7 @@ export function PatientCheckupEditDialog({
                           >
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue placeholder="Select medicine" />
+                                <SelectValue placeholder="Pilih obat" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -564,7 +564,7 @@ export function PatientCheckupEditDialog({
                       name={`medicines.${index}.dosage`}
                       render={({ field }) => (
                         <FormItem className="col-span-2">
-                          <FormLabel>Dosage</FormLabel>
+                          <FormLabel>Dosis</FormLabel>
                           <FormControl>
                             <Input placeholder="500 mg" {...field} />
                           </FormControl>
@@ -602,7 +602,7 @@ export function PatientCheckupEditDialog({
                       name={`medicines.${index}.frequency`}
                       render={({ field }) => (
                         <FormItem className="col-span-6">
-                          <FormLabel>Frequency</FormLabel>
+                          <FormLabel>Frekuensi</FormLabel>
                           <FormControl>
                             <Input placeholder="3x sehari" {...field} />
                           </FormControl>
@@ -616,7 +616,7 @@ export function PatientCheckupEditDialog({
                       name={`medicines.${index}.notes`}
                       render={({ field }) => (
                         <FormItem className="col-span-6">
-                          <FormLabel>Notes</FormLabel>
+                          <FormLabel>Catatan</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="After meal"
@@ -638,7 +638,7 @@ export function PatientCheckupEditDialog({
                   name="doctor_name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Doctor Name</FormLabel>
+                      <FormLabel>Nama dokter</FormLabel>
                       <FormControl>
                         <Input {...field} value={field.value ?? ""} />
                       </FormControl>
@@ -651,7 +651,7 @@ export function PatientCheckupEditDialog({
                   name="follow_up_date"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Follow Up Date</FormLabel>
+                      <FormLabel>Tanggal kontrol</FormLabel>
                       <FormControl>
                         <Input
                           type="date"
@@ -670,7 +670,7 @@ export function PatientCheckupEditDialog({
                 name="treatment_plan"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Treatment Plan</FormLabel>
+                    <FormLabel>Rencana perawatan</FormLabel>
                     <FormControl>
                       <Textarea {...field} value={field.value ?? ""} />
                     </FormControl>
@@ -684,7 +684,7 @@ export function PatientCheckupEditDialog({
                 name="notes"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Notes</FormLabel>
+                    <FormLabel>Catatan</FormLabel>
                     <FormControl>
                       <Textarea {...field} value={field.value ?? ""} />
                     </FormControl>
@@ -699,10 +699,10 @@ export function PatientCheckupEditDialog({
                   variant="outline"
                   onClick={() => onOpenChange(false)}
                 >
-                  Cancel
+                  Batal
                 </Button>
                 <Button type="submit" disabled={isUpdating}>
-                  {isUpdating ? "Saving..." : "Save Changes"}
+                  {isUpdating ? "Saving..." : "Simpan perubahan"}
                 </Button>
               </DialogFooter>
             </div>

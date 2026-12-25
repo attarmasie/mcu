@@ -24,51 +24,42 @@ import {
   Clock,
 } from "lucide-react";
 
-function StatCard({
-  title,
-  value,
-  icon: Icon,
-  description,
-  isLoading,
-}: {
-  title: string;
-  value: number;
-  icon: React.ElementType;
-  description?: string;
-  isLoading?: boolean;
-}) {
-  return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardDescription className="text-sm font-medium">
-          {title}
-        </CardDescription>
-        <Icon className="size-4 text-muted-foreground" />
-      </CardHeader>
-      <CardContent>
-        {isLoading ? (
-          <Skeleton className="h-8 w-20" />
-        ) : (
-          <div className="text-2xl font-bold">{value.toLocaleString()}</div>
-        )}
-        {description && (
-          <p className="text-xs text-muted-foreground mt-1">{description}</p>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
+import {useState} from "react";
+import {Link} from "@tanstack/react-router";
+import {ArrowUpRight, ArrowRight, CalendarClock,Activity} from "lucide-react";
+import type {CheckupStatusSummary} from "@/generated/models";
+import {Button} from "@/components/ui/button";
 
-function StatusBadge({ status }: { status: string }) {
-  const variant =
-    status === "completed"
-      ? "default"
-      : status === "scheduled"
-        ? "secondary"
-        : "destructive";
-  return <Badge variant={variant}>{status}</Badge>;
-}
+const statuses=[
+ {key:"completed",label:"Selesai",color:"#008579"},
+ {key:"scheduled",label:"Terjadwal",color:"#5384d0"},
+ {key:"cancelled",label:"Dibatalkan",color:"#e57962"}
+] as const;
 
+function StatusBadge({status}:{status:string}){
+ const item=statuses.find(s=>s.key===status);
+ return <span className={"visit-state "+status}>{item?.label??status}</span>
+}
+function Visits({today,week,loading}:{today?:CheckupStatusSummary;week?:CheckupStatusSummary;loading:boolean}){
+ const [weekly,setWeekly]=useState(false);
+ const current=weekly?week:today;
+ const items=statuses.map(s=>({...s,n:current?.[s.key]??0}));
+ const total=items.reduce((sum,s)=>s.n+sum,0);
+ const segments=items.map((s,i)=>{
+ const start=items.slice(0,i).reduce((sum,item)=>sum+item.n,0);
+ return s.color+" "+start/total*100+"% "+(start+s.n)/total*100+"%";
+ });
+ return <Card className="visit-summary">
+ <CardHeader><CardTitle className="flex items-center gap-2"><Activity className="size-5 text-primary"/>Status pemeriksaan</CardTitle></CardHeader>
+ <CardContent>
+ <div className="period-switch">{["Hari ini","Minggu ini"].map((label,i)=><button key={label} aria-pressed={weekly===!!i} onClick={()=>setWeekly(!!i)}>{label}</button>)}</div>
+ {loading?<Skeleton className="mt-4 h-40"/>:<div className="visit-chart">
+ <div className="ring-chart" style={{background:total?"conic-gradient("+segments.join(",")+")":"var(--muted)"}}><div><strong>{total}</strong>Total</div></div>
+ <div className="flex-1 space-y-3">{items.map(s=><div className="flex items-center gap-2 text-sm" key={s.key}><span className="size-2.5 rounded-full" style={{background:s.color}}/>{s.label}<b className="ml-auto">{s.n}</b></div>)}</div>
+ </div>}
+ </CardContent>
+ </Card>
+}
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("id-ID", {
     day: "numeric",
@@ -85,127 +76,34 @@ function daysUntil(dateStr: string) {
 }
 
 export function DashboardPage() {
-  const { data, isLoading } = useGetDashboardStats();
-  const stats = data?.data;
-
-  return (
-    <div className="flex flex-1 flex-col gap-6 p-4 pt-0">
-      {/* Stat Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          title="Total Pasien"
-          value={stats?.total_patients ?? 0}
-          icon={Users}
-          isLoading={isLoading}
-        />
-        <StatCard
-          title="Obat Aktif"
-          value={stats?.total_medicines ?? 0}
-          icon={Pill}
-          isLoading={isLoading}
-        />
-        <StatCard
-          title="Pemeriksaan Hari Ini"
-          value={stats?.total_checkups_today ?? 0}
-          icon={Stethoscope}
-          isLoading={isLoading}
-        />
-      </div>
-
-      {/* Checkup Status: Hari Ini & Minggu Ini */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        {/* Hari Ini */}
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">Pemeriksaan Hari Ini</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-3 gap-4">
-              <div className="space-y-1">
-                <p className="text-xs text-muted-foreground">Dijadwalkan</p>
-                {isLoading ? (
-                  <Skeleton className="h-8 w-12" />
-                ) : (
-                  <p className="text-2xl font-bold text-blue-600">
-                    {stats?.checkup_status_today?.scheduled ?? 0}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1">
-                <p className="text-xs text-muted-foreground">Selesai</p>
-                {isLoading ? (
-                  <Skeleton className="h-8 w-12" />
-                ) : (
-                  <p className="text-2xl font-bold text-green-600">
-                    {stats?.checkup_status_today?.completed ?? 0}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1">
-                <p className="text-xs text-muted-foreground">Dibatalkan</p>
-                {isLoading ? (
-                  <Skeleton className="h-8 w-12" />
-                ) : (
-                  <p className="text-2xl font-bold text-red-600">
-                    {stats?.checkup_status_today?.cancelled ?? 0}
-                  </p>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Minggu Ini */}
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">Pemeriksaan Minggu Ini</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-3 gap-4">
-              <div className="space-y-1">
-                <p className="text-xs text-muted-foreground">Dijadwalkan</p>
-                {isLoading ? (
-                  <Skeleton className="h-8 w-12" />
-                ) : (
-                  <p className="text-2xl font-bold text-blue-600">
-                    {stats?.checkup_status_week?.scheduled ?? 0}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1">
-                <p className="text-xs text-muted-foreground">Selesai</p>
-                {isLoading ? (
-                  <Skeleton className="h-8 w-12" />
-                ) : (
-                  <p className="text-2xl font-bold text-green-600">
-                    {stats?.checkup_status_week?.completed ?? 0}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1">
-                <p className="text-xs text-muted-foreground">Dibatalkan</p>
-                {isLoading ? (
-                  <Skeleton className="h-8 w-12" />
-                ) : (
-                  <p className="text-2xl font-bold text-red-600">
-                    {stats?.checkup_status_week?.cancelled ?? 0}
-                  </p>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
+  const {data,isLoading,isError,refetch}=useGetDashboardStats();
+ const stats=data?.data;
+ if(isError)return <Card className="p-6 items-start" role="alert">Data klinik belum dapat dimuat.<Button onClick={()=>refetch()}>Coba lagi</Button></Card>;
+ const counts=[
+ {title:"Total pasien",value:stats?.total_patients,icon:Users,to:"/patients"},
+ {title:"Pemeriksaan hari ini",value:stats?.total_checkups_today,icon:Stethoscope,to:"/patient-checkups"},
+ {title:"Obat aktif",value:stats?.total_medicines,icon:Pill,to:"/medicines"},
+ ] as const;
+ return (<div className="clinic-home">
+ <section className="welcome">
+ <div className="space-y-2"><span className="eyebrow">Klinik Attarmasi</span>
+ <h1>Ringkasan klinik</h1>
+ <p>Pantau kunjungan pasien dan ketersediaan obat.</p></div>
+ <Link className="inline-flex items-center gap-2" to="/patient-checkups"><CalendarClock className="size-4"/>Lihat pemeriksaan<ArrowRight className="size-4"/></Link>
+ </section>
+ <div className="metric-grid">{counts.map(({title,value,icon:Icon,to})=>
+ <Link className="clinic-metric" key={title} to={to}>
+ <div className="metric-icon"><Icon/></div>
+ <div><p>{title}</p>{isLoading?<Skeleton className="h-9 w-16"/>:<strong>{value?.toLocaleString("id-ID")??"—"}</strong>}</div><ArrowUpRight className="size-4 ml-auto self-start text-muted-foreground"/></Link>)}</div>
+ <div className="dashboard-grid">
         {/* Recent Checkups */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Clock className="size-4" />
-              Pemeriksaan Terakhir
+              <Clock className="size-5 text-primary" />
+              Pemeriksaan terakhir
             </CardTitle>
-            <CardDescription>5 pemeriksaan terbaru</CardDescription>
+            <CardDescription>5 kunjungan terbaru</CardDescription>
           </CardHeader>
           <CardContent>
             {isLoading ? (
@@ -258,12 +156,15 @@ export function DashboardPage() {
           </CardContent>
         </Card>
 
+        <Visits today={stats?.checkup_status_today} week={stats?.checkup_status_week} loading={isLoading}/>
+      </div>
+      <div className="grid min-w-0 gap-5 xl:grid-cols-3">
         {/* Patient Type Distribution */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Users className="size-4" />
-              Distribusi Tipe Pasien
+              Komposisi pasien
             </CardTitle>
             <CardDescription>
               Jumlah pasien berdasarkan tipe
@@ -285,7 +186,7 @@ export function DashboardPage() {
                     pt.patient_type === "teacher"
                       ? "Guru"
                       : pt.patient_type === "student"
-                        ? "Siswa"
+                        ? "Santri"
                         : "Umum";
                   return (
                     <div key={pt.patient_type} className="space-y-1">
@@ -313,16 +214,13 @@ export function DashboardPage() {
             )}
           </CardContent>
         </Card>
-      </div>
 
-      {/* Low Stock & Expiring Batches */}
-      <div className="grid gap-4 lg:grid-cols-2">
         {/* Low Stock Medicines */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <AlertTriangle className="size-4 text-amber-500" />
-              Obat Stok Rendah
+              Stok menipis
             </CardTitle>
             <CardDescription>
               Obat dengan stok di bawah batas minimum
@@ -379,10 +277,10 @@ export function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <AlertTriangle className="size-4 text-red-500" />
-              Batch Mendekati Kadaluarsa
+              Mendekati kedaluwarsa
             </CardTitle>
             <CardDescription>
-              Batch yang kadaluarsa dalam 30 hari ke depan
+              Batch yang kedaluwarsa dalam 30 hari ke depan
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -399,7 +297,7 @@ export function DashboardPage() {
                     <TableHead>Obat</TableHead>
                     <TableHead>Batch</TableHead>
                     <TableHead className="text-right">Qty</TableHead>
-                    <TableHead className="text-right">Kadaluarsa</TableHead>
+                    <TableHead className="text-right">Kedaluwarsa</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -422,7 +320,7 @@ export function DashboardPage() {
                               days <= 7 ? "destructive" : "secondary"
                             }
                           >
-                            {days <= 0 ? "Kadaluarsa!" : `${days} hari lagi`}
+                            {days <= 0 ? "Kedaluwarsa!" : `${days} hari lagi`}
                           </Badge>
                         </TableCell>
                       </TableRow>
@@ -432,7 +330,7 @@ export function DashboardPage() {
               </Table>
             ) : (
               <p className="text-center text-sm text-muted-foreground py-4">
-                Tidak ada batch yang akan kadaluarsa
+                Tidak ada batch yang akan kedaluwarsa
               </p>
             )}
           </CardContent>

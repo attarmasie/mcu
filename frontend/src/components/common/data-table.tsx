@@ -93,15 +93,15 @@ export function DataTable<TData, TValue>({
   }
 
   return (
-    <>
+    <section className="directory">
     {/* Search and Filters */}
     {(onSearchChange || filters) && (
-      <div className="flex flex-wrap items-center gap-4 mb-4">
+      <div className="flex flex-wrap items-center gap-3">
         {onSearchChange && (
           <div className="relative flex-1 min-w-50 max-w-sm">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder} placeholder={searchPlaceholder}
               value={searchValue ?? ""}
               onChange={(e) => onSearchChange(e.target.value)}
               className="pl-9"
@@ -110,7 +110,7 @@ export function DataTable<TData, TValue>({
         )}
         {filters?.map((filter) => (
           <select
-            key={filter.key}
+            aria-label={filter.label} key={filter.key}
             className="h-9 rounded-md border border-input bg-background px-3 text-sm"
             value={filterValues?.[filter.key] ?? ""}
             onChange={(e) => onFilterChange?.(filter.key, e.target.value)}
@@ -126,13 +126,13 @@ export function DataTable<TData, TValue>({
         {hasActiveFilters && (
           <Button variant="ghost" size="sm" onClick={clearAllFilters}>
             <X className="h-4 w-4 mr-1" />
-            Clear
+            Reset
           </Button>
         )}
       </div>
     )}
 
-    <div className="overflow-hidden rounded-md border">
+    <div className="overflow-hidden border-y">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -169,7 +169,7 @@ export function DataTable<TData, TValue>({
           ) : (
             <TableRow>
               <TableCell colSpan={columns.length} className="h-24 text-center">
-                No results.
+                {isLoading ? "Memuat data…" : "Tidak ada data yang cocok."}
               </TableCell>
             </TableRow>
           )}
@@ -179,22 +179,22 @@ export function DataTable<TData, TValue>({
 
     {/* Pagination Controls */}
     {pagination && onPaginationChange && (
-      <div className="flex flex-col gap-4 px-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col flex-wrap gap-4 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="text-sm text-muted-foreground text-center sm:text-left">
           {meta?.total ? (
             <>
-              Showing {((pagination.page - 1) * pagination.perPage) + 1} to{" "}
-              {Math.min(pagination.page * pagination.perPage, meta.total)} of{" "}
-              {meta.total} results
+              Menampilkan {((pagination.page - 1) * pagination.perPage) + 1}–{" "}
+              {Math.min(pagination.page * pagination.perPage, meta.total)} dari{" "}
+              {meta.total} data
             </>
           ) : (
-            "No results"
+            "Belum ada data"
           )}
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:space-x-6 lg:space-x-8">
-          {/* Rows per page - hidden on very small screens */}
+          {/* Baris per halaman - hidden on very small screens */}
           <div className="hidden sm:flex items-center space-x-2">
-            <p className="text-sm font-medium">Rows per page</p>
+            <p className="text-sm font-medium">Baris per halaman</p>
             <select
               className="h-8 w-17.5 rounded-md border border-input bg-background px-2 text-sm"
               value={pagination.perPage}
@@ -215,13 +215,13 @@ export function DataTable<TData, TValue>({
           {/* Page indicator and navigation */}
           <div className="flex items-center justify-center gap-2 sm:gap-4">
             <div className="flex items-center justify-center text-sm font-medium whitespace-nowrap">
-              Page {pagination.page} of {meta?.total_pages ?? 1}
+              Halaman {pagination.page} dari {meta?.total_pages ?? Math.max(1,Math.ceil((meta?.total??0)/pagination.perPage))}
             </div>
             <div className="flex items-center space-x-1 sm:space-x-2">
               {/* First page - hidden on mobile */}
               <Button
                 variant="outline"
-                size="icon-sm"
+                size={"icon-sm"} aria-label="Halaman pertama"
                 className="hidden sm:flex"
                 onClick={() => onPaginationChange({ ...pagination, page: 1 })}
                 disabled={pagination.page <= 1 || isLoading}
@@ -230,7 +230,7 @@ export function DataTable<TData, TValue>({
               </Button>
               <Button
                 variant="outline"
-                size="icon-sm"
+                size={"icon-sm"} aria-label="Halaman sebelumnya"
                 onClick={() =>
                   onPaginationChange({ ...pagination, page: pagination.page - 1 })
                 }
@@ -240,23 +240,23 @@ export function DataTable<TData, TValue>({
               </Button>
               <Button
                 variant="outline"
-                size="icon-sm"
+                size={"icon-sm"} aria-label="Halaman berikutnya"
                 onClick={() =>
                   onPaginationChange({ ...pagination, page: pagination.page + 1 })
                 }
-                disabled={pagination.page >= (meta?.total_pages ?? 1) || isLoading}
+                disabled={pagination.page >= (meta?.total_pages ?? Math.max(1,Math.ceil((meta?.total??0)/pagination.perPage))) || isLoading}
               >
                 <ChevronRight className="h-4 w-4" />
               </Button>
               {/* Last page - hidden on mobile */}
               <Button
                 variant="outline"
-                size="icon-sm"
+                size={"icon-sm"} aria-label="Halaman terakhir"
                 className="hidden sm:flex"
                 onClick={() =>
-                  onPaginationChange({ ...pagination, page: meta?.total_pages ?? 1 })
+                  onPaginationChange({ ...pagination, page: meta?.total_pages ?? Math.max(1,Math.ceil((meta?.total??0)/pagination.perPage)) })
                 }
-                disabled={pagination.page >= (meta?.total_pages ?? 1) || isLoading}
+                disabled={pagination.page >= (meta?.total_pages ?? Math.max(1,Math.ceil((meta?.total??0)/pagination.perPage))) || isLoading}
               >
                 <ChevronsRight className="h-4 w-4" />
               </Button>
@@ -265,6 +265,6 @@ export function DataTable<TData, TValue>({
         </div>
       </div>
     )}
-  </>
+  </section>
   )
 }

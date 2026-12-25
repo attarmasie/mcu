@@ -12,8 +12,8 @@ import { createFilterConfig, useDataTable } from "@/hooks/use-data-table";
 import { usePatientList } from "@/hooks/use-patient";
 
 const filterConfigs = [
-  createFilterConfig("gender", "All Genders", PatientGenderParamParameter),
-  createFilterConfig("patient_type", "All Types", PatientTypeParamParameter),
+  createFilterConfig("gender", "Semua jenis kelamin", PatientGenderParamParameter),
+  createFilterConfig("patient_type", "Semua tipe", PatientTypeParamParameter),
 ];
 
 type PatientFilters = {
@@ -45,7 +45,7 @@ export function PatientListPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
       <div className="flex flex-wrap gap-2 items-center justify-between">
-        <h1 className="text-2xl font-bold">Patients</h1>
+        <h1 className="text-2xl font-bold">Data pasien</h1>
         <div className="flex flex-wrap gap-2">
           {isAdmin && <PatientImportDialog />}
           <PatientFormDialog />
@@ -61,7 +61,7 @@ export function PatientListPage() {
         isLoading={isLoading}
         searchValue={search}
         onSearchChange={handleSearchChange}
-        searchPlaceholder="Search name, phone, email, MRN..."
+        searchPlaceholder="Cari nama, telepon, email, atau nomor RM"
         filters={filterConfigs}
         filterValues={filters}
         onFilterChange={handleFilterChange}

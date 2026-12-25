@@ -121,7 +121,8 @@ export function createFilterConfig<T extends Record<string, string>>(
   enumObj: T,
   labelFormatter?: (key: string) => string
 ): FilterConfig {
-  const defaultFormatter = (key: string) => 
+  const labels:Record<string,string>={male:"Laki-laki",female:"Perempuan",other:"Lainnya",student:"Santri",teacher:"Guru",general:"Umum",active:"Aktif",inactive:"Nonaktif",scheduled:"Terjadwal",completed:"Selesai",cancelled:"Dibatalkan",true:"Perlu resep",false:"Tanpa resep",capsule:"Kapsul",syrup:"Sirup",injection:"Injeksi",ointment:"Salep"};
+  const defaultFormatter = (key: string) => labels[key] ?? 
     key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
   
   const formatter = labelFormatter ?? defaultFormatter;

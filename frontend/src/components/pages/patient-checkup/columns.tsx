@@ -18,18 +18,18 @@ export type PatientCheckupRow = PatientCheckup & {
 export const columns: ColumnDef<PatientCheckupRow>[] = [
   {
     accessorKey: "visit_date",
-    header: "Visit Date",
+    header: "Tanggal kunjungan",
     cell: ({ row }) =>
       new Date(row.original.visit_date).toLocaleString("id-ID"),
   },
   {
     accessorKey: "patient_name",
-    header: "Patient",
+    header: "Pasien",
     cell: ({ row }) => row.original.patient_name || row.original.patient_id,
   },
   {
     accessorKey: "chief_complaint",
-    header: "Chief Complaint",
+    header: "Keluhan utama",
   },
   {
     accessorKey: "status",
@@ -42,7 +42,7 @@ export const columns: ColumnDef<PatientCheckupRow>[] = [
   },
   {
     accessorKey: "doctor_name",
-    header: "Doctor",
+    header: "Dokter",
     cell: ({ row }) => row.original.doctor_name || "-",
   },
   {

@@ -4,7 +4,7 @@ import * as React from "react"
 
 import {
   SidebarMenu,
-  SidebarMenuButton,
+
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
@@ -20,19 +20,16 @@ export function TeamSwitcher({
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <SidebarMenuButton size="lg" className="cursor-default">
-          <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-            <team.logo className="size-4" />
-          </div>
+        <div className="flex items-center gap-3 overflow-hidden whitespace-nowrap"><img src="/clinic.svg" alt="" className="size-10 shrink-0 group-data-[collapsible=icon]:size-8"/>
           <div className="grid flex-1 text-left text-sm leading-tight">
-            <span className="truncate font-medium">{team.name}</span>
+            <span className="font-bold text-base tracking-tight">{team.name}</span>
             {team.plan && (
-              <span className="truncate text-xs text-muted-foreground">
+              <span className="truncate text-xs text-sidebar-foreground/70">
                 {team.plan}
               </span>
             )}
           </div>
-        </SidebarMenuButton>
+        </div>
       </SidebarMenuItem>
     </SidebarMenu>
   )

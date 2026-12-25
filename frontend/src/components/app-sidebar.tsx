@@ -33,15 +33,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   }, [user, userRole]);
 
   const userData = {
-    name: user?.email || "Guest",
-    email: user?.email || "guest@example.com",
-    avatar: "/avatars/default.jpg",
+    name: userRole === "admin" ? "Administrator" : userRole === "doctor" ? "Dokter" : "Petugas",
+    email: user?.email || "",
+
   };
 
   const team = {
     name: "Klinik Attarmasi",
     logo: HeartPulse,
-    plan: "Sistem Manajemen Klinik",
+    plan: "Portal petugas",
   };
 
   if (isLoading) {

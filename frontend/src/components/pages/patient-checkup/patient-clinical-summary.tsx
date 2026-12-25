@@ -107,11 +107,11 @@ export function PatientClinicalSummary({
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <div>
-                    <div className="text-muted-foreground">Gender</div>
+                    <div className="text-muted-foreground">Jenis kelamin</div>
                     <div>{patient.gender}</div>
                   </div>
                   <div>
-                    <div className="text-muted-foreground">Blood Type</div>
+                    <div className="text-muted-foreground">Golongan darah</div>
                     <div>{patient.blood_type || "-"}</div>
                   </div>
                   <div>
@@ -129,7 +129,7 @@ export function PatientClinicalSummary({
                   </div>
                 </div>
                 <div className="mt-3">
-                  <div className="text-muted-foreground">Allergies</div>
+                  <div className="text-muted-foreground">Alergi</div>
                   <div className="font-medium text-destructive">
                     {patient.allergies || "Tidak ada data alergi"}
                   </div>
@@ -208,7 +208,7 @@ export function PatientClinicalSummary({
                 onClick={() => setHistoryPage((p) => p + 1)}
                 disabled={!canNext || historyLoading}
               >
-                Next
+                Berikutnya
               </Button>
             </div>
           </CollapsibleContent>

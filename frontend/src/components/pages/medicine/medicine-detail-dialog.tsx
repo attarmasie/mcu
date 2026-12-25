@@ -92,7 +92,7 @@ export function MedicineDetailDialog({
               />
               <DetailItem
                 icon={Archive}
-                label="Minimum Stock"
+                label="Stok minimum"
                 value={String(medicine.minimum_stock)}
               />
             </div>
@@ -108,25 +108,25 @@ export function MedicineDetailDialog({
             <div className="grid grid-cols-2 gap-4">
               <DetailItem
                 icon={Pill}
-                label="Dosage Form"
+                label="Bentuk obat"
                 value={medicine.dosage_form}
               />
               <DetailItem
                 icon={Thermometer}
-                label="Strength"
+                label="Kekuatan"
                 value={medicine.strength || "-"}
               />
-              <DetailItem icon={Package} label="Code" value={medicine.code} />
+              <DetailItem icon={Package} label="Kode" value={medicine.code} />
               <DetailItem
                 icon={BadgeCheck}
                 label="Prescription Required"
-                value={medicine.is_prescription_required ? "Yes" : "No"}
+                value={medicine.is_prescription_required ? "Ya" : "Tidak"}
               />
             </div>
             {medicine.notes && (
               <DetailItem
                 icon={FileText}
-                label="Notes"
+                label="Catatan"
                 value={medicine.notes}
                 className="col-span-2"
               />
