@@ -21,6 +21,7 @@ backend/.env.*.local
 
 # Go mod
 go.sum
+!backend/go.sum
 
 # IDEs
 .vscode/

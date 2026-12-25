@@ -163,7 +163,14 @@ func (s *patientCheckupService) UpdateCheckup(
 
 		// Preserve immutable fields
 		checkup.ID = existing.ID
-		checkup.PatientID = existing.PatientID
+		if checkup.PatientID == "" {
+			checkup.PatientID = existing.PatientID
+		} else if checkup.PatientID != existing.PatientID {
+			var patient models.Patient
+			if err := tx.Select("id").First(&patient, "id = ? AND deleted_at IS NULL", checkup.PatientID).Error; err != nil {
+				return err
+			}
+		}
 		checkup.CreatedAt = existing.CreatedAt
 
 		// If medicines are omitted in request, keep previous medicines as-is.
@@ -175,7 +182,7 @@ func (s *patientCheckupService) UpdateCheckup(
 			return err
 		}
 
-		if err := s.applyPatientClinicalUpdate(tx, existing.PatientID, patientUpdate); err != nil {
+		if err := s.applyPatientClinicalUpdate(tx, checkup.PatientID, patientUpdate); err != nil {
 			return err
 		}
 

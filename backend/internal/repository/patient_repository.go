@@ -75,6 +75,7 @@ func (r *patientRepository) FindAll(ctx context.Context, page, perPage int, filt
 	}
 
 	err := query.
+		Order("full_name ASC, id ASC").
 		Offset(offset).
 		Limit(perPage).
 		Find(&patients).Error

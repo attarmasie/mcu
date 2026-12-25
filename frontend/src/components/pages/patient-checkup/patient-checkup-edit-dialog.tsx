@@ -1,3 +1,4 @@
+import { PatientPicker } from "./patient-picker";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -86,6 +87,7 @@ export function PatientCheckupEditDialog({
   >({
     resolver: zodResolver(updatePatientCheckupSchema),
     defaultValues: {
+      patient_id: checkup.patient_id,
       visit_date: "",
       chief_complaint: "",
       symptoms: "",
@@ -116,6 +118,7 @@ export function PatientCheckupEditDialog({
   useEffect(() => {
     if (open && checkup) {
       form.reset({
+        patient_id: checkup.patient_id,
         visit_date: toDatetimeLocal(checkup.visit_date),
         chief_complaint: checkup.chief_complaint || "",
         symptoms: checkup.symptoms?.join(", ") || "",
@@ -124,10 +127,8 @@ export function PatientCheckupEditDialog({
         diagnosis: checkup.diagnosis || "",
         temperature_c: checkup.temperature_c ?? undefined,
         blood_pressure: checkup.blood_pressure || "",
-        patient_allergies: patient?.allergies ?? "",
-        patient_blood_type:
-          (patient?.blood_type as UpdatePatientCheckupFormData["patient_blood_type"]) ??
-          undefined,
+        patient_allergies: "",
+        patient_blood_type: undefined,
         heart_rate: checkup.heart_rate ?? undefined,
         respiratory_rate: checkup.respiratory_rate ?? undefined,
         oxygen_saturation: checkup.oxygen_saturation ?? undefined,
@@ -148,6 +149,17 @@ export function PatientCheckupEditDialog({
         follow_up_date: checkup.follow_up_date || "",
         notes: checkup.notes || "",
       });
+    }
+  }, [checkup, form, open]);
+
+  useEffect(() => {
+    if (!open || !patient || patient.id !== form.getValues("patient_id"))
+      return;
+    if (!form.getFieldState("patient_allergies").isDirty) {
+      form.setValue("patient_allergies", patient.allergies ?? "");
+    }
+    if (!form.getFieldState("patient_blood_type").isDirty) {
+      form.setValue("patient_blood_type", patient.blood_type ?? "");
     }
   }, [checkup, form, open, patient]);
 
@@ -191,6 +203,7 @@ export function PatientCheckupEditDialog({
 
     try {
       await updatePatientCheckupAsync(checkup.id, {
+        patient_id: data.patient_id,
         visit_date: toIsoFromDatetimeLocal(data.visit_date),
         chief_complaint: data.chief_complaint,
         symptoms: toSymptomArray(data.symptoms),
@@ -217,8 +230,12 @@ export function PatientCheckupEditDialog({
         doctor_name: data.doctor_name || null,
         follow_up_date: data.follow_up_date || null,
         notes: data.notes || null,
-        patient_allergies: data.patient_allergies || null,
-        patient_blood_type: data.patient_blood_type || null,
+        patient_allergies: form.getFieldState("patient_allergies").isDirty
+          ? data.patient_allergies || null
+          : null,
+        patient_blood_type: form.getFieldState("patient_blood_type").isDirty
+          ? data.patient_blood_type || null
+          : null,
       });
       onOpenChange(false);
     } catch {
@@ -244,8 +261,32 @@ export function PatientCheckupEditDialog({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="patient_id"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Patient *</FormLabel>
+                  <PatientPicker
+                    allowCreate
+                    value={field.value}
+                    onPick={(p) => {
+                      field.onChange(p.id);
+                      form.resetField("patient_allergies", {
+                        defaultValue: p.allergies ?? "",
+                      });
+                      form.resetField("patient_blood_type", {
+                        defaultValue: p.blood_type ?? "",
+                      });
+                    }}
+                  />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
             <PatientClinicalSummary
-              patientId={checkup.patient_id}
+              patientId={form.watch("patient_id")}
               excludeCheckupId={checkup.id}
             />
 

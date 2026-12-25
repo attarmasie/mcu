@@ -145,6 +145,9 @@ func (h *PatientCheckupHandler) UpdatePatientCheckup(c *gin.Context, id generate
 	}
 
 	checkup := mapper.ToModelUpdatePatientCheckup(req)
+	if req.PatientId != nil {
+		checkup.PatientID = req.PatientId.String()
+	}
 	ctx := service.WithActorUserID(c.Request.Context(), c.GetString("user_id"))
 	var patientUpdate *service.PatientClinicalUpdate
 	if req.PatientAllergies != nil || req.PatientBloodType != nil {

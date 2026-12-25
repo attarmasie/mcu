@@ -27,7 +27,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/use-auth";
 import { useMedicineList } from "@/hooks/use-medicine";
-import { usePatientList } from "@/hooks/use-patient";
+import { PatientPicker } from "./patient-picker";
 import { usePatientCheckupCreate } from "@/hooks/use-patient-checkup";
 import { bloodTypeOptions } from "@/schemas/patient";
 import {
@@ -62,7 +62,7 @@ export function PatientCheckupFormDialog() {
   const isDoctor = userRole === "doctor";
 
   const { createPatientCheckup, isCreating } = usePatientCheckupCreate();
-  const { data: patients } = usePatientList({ page: 1, per_page: 100 });
+
   const { data: medicines } = useMedicineList({ page: 1, per_page: 100 });
   const [stockError, setStockError] = useState<string | null>(null);
 
@@ -163,8 +163,12 @@ export function PatientCheckupFormDialog() {
       treatment_plan: data.treatment_plan || null,
       doctor_name: data.doctor_name || null,
       follow_up_date: data.follow_up_date || null,
-      patient_allergies: data.patient_allergies || null,
-      patient_blood_type: data.patient_blood_type || null,
+      patient_allergies: form.getFieldState("patient_allergies").isDirty
+        ? data.patient_allergies || null
+        : null,
+      patient_blood_type: form.getFieldState("patient_blood_type").isDirty
+        ? data.patient_blood_type || null
+        : null,
     });
 
     setOpen(false);
@@ -203,20 +207,19 @@ export function PatientCheckupFormDialog() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Patient *</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select patient" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {patients.map((patient) => (
-                        <SelectItem key={patient.id} value={patient.id}>
-                          {patient.full_name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <PatientPicker
+                    allowCreate
+                    value={field.value}
+                    onPick={(p) => {
+                      field.onChange(p.id);
+                      form.resetField("patient_allergies", {
+                        defaultValue: p.allergies ?? "",
+                      });
+                      form.resetField("patient_blood_type", {
+                        defaultValue: p.blood_type ?? "",
+                      });
+                    }}
+                  />
                   <FormMessage />
                 </FormItem>
               )}

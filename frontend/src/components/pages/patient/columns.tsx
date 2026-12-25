@@ -14,6 +14,10 @@ export const columns: ColumnDef<Patient>[] = [
     header: "Full Name",
   },
   {
+    accessorKey: "hostel",
+    header: "Asrama",
+  },
+  {
     accessorKey: "date_of_birth",
     header: "Date of Birth",
   },

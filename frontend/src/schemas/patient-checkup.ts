@@ -45,6 +45,7 @@ export const createPatientCheckupSchema = z.object({
 });
 
 export const updatePatientCheckupSchema = z.object({
+  patient_id: z.string().min(1, "Patient is required"),
   visit_date: z.string().min(1, "Visit date is required"),
   chief_complaint: z.string().min(1, "Chief complaint is required"),
   symptoms: z.string().min(1, "Symptoms are required"),

@@ -1,0 +1,89 @@
+name: MCU CI/CD
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --prefix frontend
+      - run: npm run generate:be && npm run generate:fe
+      - name: Backend and PostgreSQL migrations
+        working-directory: backend
+        env:
+          MCU_TEST_POSTGRES_DSN: host=127.0.0.1 user=postgres password=ci-only dbname=postgres sslmode=disable
+        run: go test -count=1 ./...
+      - name: Frontend checks
+        working-directory: frontend
+        run: |
+          npx --no-install tsc -p tsconfig.app.json --noEmit
+          node --import tsx --test tests/*.test.mjs
+      - run: bash deploy/attarmasi/build.sh "$RUNNER_TEMP/mcu.tar.gz"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: mcu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mcu.tar.gz
+          if-no-files-found: error
+          retention-days: 2
+
+  deploy:
+    needs: test-build
+    if: github.repository == 'attarmasie/mcu' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: attarmasi-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mcu-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Deploy current main via restricted SSH
+        env:
+          KEY: ${{ secrets.MCU_SSH_KEY }}
+          TARGET: ${{ secrets.MCU_SSH_TARGET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" || { echo "Superseded commit"; exit 0; }
+          : "${KEY:?Missing MCU_SSH_KEY}" "${TARGET:?Missing MCU_SSH_TARGET}"
+          umask 077
+          key="$RUNNER_TEMP/mcu-key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$KEY" | tr -d '\r' > "$key"
+          unset KEY GH_TOKEN
+          echo 'attarmasi-mcu ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMAfS2LalD78AXrfSOH1Xdw6vtIdkT2tsl6K++PdU8yz' > "$RUNNER_TEMP/hosts"
+          ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 \
+            -o StrictHostKeyChecking=yes -o HostKeyAlias=attarmasi-mcu \
+            -o UserKnownHostsFile="$RUNNER_TEMP/hosts" -i "$key" -- "$TARGET" \
+            "deploy $GITHUB_SHA $(sha256sum mcu.tar.gz | cut -d' ' -f1)" < mcu.tar.gz

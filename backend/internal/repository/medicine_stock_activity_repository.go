@@ -49,7 +49,7 @@ func (r *medicineStockActivityRepository) FindAllByMedicineID(
 	}
 
 	if err := query.
-		Order("created_at DESC").
+		Order("created_at DESC, id DESC").
 		Offset(offset).
 		Limit(perPage).
 		Find(&activities).Error; err != nil {

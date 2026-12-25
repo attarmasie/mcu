@@ -31,6 +31,9 @@ func ToGeneratedPatientCheckup(c *models.PatientCheckup) generated.PatientChecku
 		UpdatedAt:        c.UpdatedAt,
 	}
 
+	if c.Patient.FullName != "" {
+		result.PatientName = &c.Patient.FullName
+	}
 	if c.TemperatureC != nil {
 		v := float32(*c.TemperatureC)
 		result.TemperatureC = &v

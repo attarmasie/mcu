@@ -5,8 +5,6 @@ import (
 	"log"
 	"time"
 
-	"backend/internal/models"
-
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -28,7 +26,7 @@ func NewPostgresDB(cfg Config) (*gorm.DB, error) {
 	)
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{
-		Logger: logger.Default.LogMode(logger.Info),
+		Logger: logger.Default.LogMode(logger.Silent),
 		NowFunc: func() time.Time {
 			return time.Now().UTC()
 		},
@@ -50,15 +48,4 @@ func NewPostgresDB(cfg Config) (*gorm.DB, error) {
 
 	log.Println("Database connected successfully")
 	return db, nil
-}
-
-func AutoMigrate(db *gorm.DB) error {
-	return db.AutoMigrate(
-		&models.User{},
-		&models.Patient{},
-		&models.PatientCheckup{},
-		&models.Medicine{},
-		&models.MedicineBatch{},
-		&models.MedicineStockActivity{},
-	)
 }

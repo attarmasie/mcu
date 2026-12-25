@@ -37,6 +37,7 @@ func (s *patientService) CreatePatient(ctx context.Context, patient *models.Pati
 
 	// Invalidate patients list cache
 	s.cache.DeletePattern(ctx, "patients:list:*")
+	s.cache.DeletePattern(ctx, "patient_checkups:list:*")
 
 	return nil
 }
@@ -106,6 +107,7 @@ func (s *patientService) UpdatePatient(ctx context.Context, id generated.IdParam
 	// Invalidate cache
 	s.cache.Delete(ctx, fmt.Sprintf("patient:%s", id))
 	s.cache.DeletePattern(ctx, "patients:list:*")
+	s.cache.DeletePattern(ctx, "patient_checkups:list:*")
 
 	return nil
 }
@@ -118,6 +120,7 @@ func (s *patientService) DeletePatient(ctx context.Context, id generated.IdParam
 	// Invalidate cache
 	s.cache.Delete(ctx, fmt.Sprintf("patient:%s", id))
 	s.cache.DeletePattern(ctx, "patients:list:*")
+	s.cache.DeletePattern(ctx, "patient_checkups:list:*")
 
 	return nil
 }

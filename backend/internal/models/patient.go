@@ -12,6 +12,7 @@ type Patient struct {
 	PatientType           string     `gorm:"type:varchar(50);not null" json:"patient_type"` // teacher, student, general
 	PhoneNumber           string     `gorm:"type:varchar(20);not null" json:"phone_number"`
 	Email                 *string    `gorm:"type:varchar(255)" json:"email"`
+	Hostel                *string    `gorm:"type:text" json:"hostel"`
 	Address               *string    `gorm:"type:text" json:"address"`
 	MedicalRecordNumber   *string    `gorm:"type:varchar(100);uniqueIndex" json:"medical_record_number"`
 	EmergencyContactName  *string    `gorm:"type:varchar(255)" json:"emergency_contact_name"`

@@ -12,12 +12,12 @@
     "generate:rbac": "tsx cmd/generate-rbac.ts ../contracts/openapi.bundled.yaml src/generated/rbac.ts"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
     "@opentelemetry/api": "latest",
     "@opentelemetry/exporter-trace-otlp-http": "latest",
     "@opentelemetry/resources": "latest",
     "@opentelemetry/sdk-trace-base": "latest",
     "@opentelemetry/sdk-trace-web": "latest",
-    "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-avatar": "^1.1.11",
     "@radix-ui/react-collapsible": "^1.1.12",
@@ -49,6 +49,7 @@
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.18",
     "use-debounce": "^10.1.0",
+    "write-excel-file": "^4.1.23",
     "zod": "^4.3.4"
   },
   "devDependencies": {

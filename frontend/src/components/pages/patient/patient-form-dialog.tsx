@@ -1,3 +1,4 @@
+import type { Patient } from "@/generated/models";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -39,12 +40,16 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 interface PatientFormDialogProps {
+  onCreated?: (patient: Patient) => void;
   trigger?: React.ReactNode;
 }
 
-export function PatientFormDialog({ trigger }: PatientFormDialogProps) {
+export function PatientFormDialog({
+  trigger,
+  onCreated,
+}: PatientFormDialogProps) {
   const [open, setOpen] = useState(false);
-  const { createPatient, isCreating } = usePatientCreate();
+  const { savePatient, isCreating } = usePatientCreate();
 
   const form = useForm<CreatePatientFormData>({
     resolver: zodResolver(createPatientSchema),
@@ -55,6 +60,7 @@ export function PatientFormDialog({ trigger }: PatientFormDialogProps) {
       patient_type: undefined,
       phone_number: "",
       email: "",
+      hostel: "",
       address: "",
       medical_record_number: "",
       emergency_contact_name: "",
@@ -64,17 +70,20 @@ export function PatientFormDialog({ trigger }: PatientFormDialogProps) {
     },
   });
 
-  const onSubmit = (data: CreatePatientFormData) => {
-    createPatient({
+  const onSubmit = async (data: CreatePatientFormData) => {
+    const patient = await savePatient({
       ...data,
       email: data.email || null,
+      hostel: data.hostel || null,
       address: data.address || null,
       medical_record_number: data.medical_record_number || null,
       emergency_contact_name: data.emergency_contact_name || null,
       emergency_contact_phone: data.emergency_contact_phone || null,
       blood_type: data.blood_type || null,
       allergies: data.allergies || null,
-    });
+    }).catch(() => undefined);
+    if (!patient) return;
+    onCreated?.(patient);
     setOpen(false);
     form.reset();
   };
@@ -90,7 +99,7 @@ export function PatientFormDialog({ trigger }: PatientFormDialogProps) {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         {trigger ?? (
-          <Button>
+          <Button type="button">
             <Plus className="mr-2 h-4 w-4" />
             Add Patient
           </Button>
@@ -100,12 +109,19 @@ export function PatientFormDialog({ trigger }: PatientFormDialogProps) {
         <DialogHeader>
           <DialogTitle>Add New Patient</DialogTitle>
           <DialogDescription>
-            Fill in the patient information below. Fields marked with * are required.
+            Fill in the patient information below. Fields marked with * are
+            required.
           </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form
+            onSubmit={(event) => {
+              event.stopPropagation();
+              void form.handleSubmit(onSubmit)(event);
+            }}
+            className="space-y-4"
+          >
             {/* Basic Information */}
             <div className="grid grid-cols-2 gap-4">
               <FormField
@@ -272,6 +288,20 @@ export function PatientFormDialog({ trigger }: PatientFormDialogProps) {
                       placeholder="List any known allergies..."
                       {...field}
                     />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="hostel"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Asrama</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Asrama A" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

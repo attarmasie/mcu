@@ -51,6 +51,7 @@ export const usePatientDetail = (id: string): DetailHookResult<Patient> => {
 export type UsePatientCreateResult = MutationHookResult<{
   data: CreatePatientRequest;
 }> & {
+  savePatient: (data: CreatePatientRequest) => Promise<Patient>;
   createPatient: (data: CreatePatientRequest) => void;
   isCreating: boolean;
 };
@@ -74,6 +75,7 @@ export const usePatientCreate = (): UsePatientCreateResult => {
 
   return {
     ...mapped,
+    savePatient: async (data) => (await mutation.mutateAsync({ data })).data!,
     createPatient: (data) => mapped.mutate({ data }),
     isCreating: mapped.isPending,
   };

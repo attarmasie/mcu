@@ -59,7 +59,7 @@ function DetailItem({
 }
 
 function getPatientTypeBadgeVariant(
-  type: string | undefined
+  type: string | undefined,
 ): "default" | "secondary" | "outline" {
   switch (type) {
     case "teacher":
@@ -72,7 +72,7 @@ function getPatientTypeBadgeVariant(
 }
 
 function getGenderBadgeVariant(
-  gender: string | undefined
+  gender: string | undefined,
 ): "default" | "secondary" | "outline" {
   switch (gender) {
     case "male":
@@ -95,7 +95,9 @@ export function PatientDetailDialog({
         <DialogHeader className="space-y-4">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
-              <DialogTitle className="text-2xl">{patient.full_name}</DialogTitle>
+              <DialogTitle className="text-2xl">
+                {patient.full_name}
+              </DialogTitle>
               {patient.medical_record_number && (
                 <p className="text-sm text-muted-foreground font-mono">
                   {patient.medical_record_number}
@@ -149,6 +151,9 @@ export function PatientDetailDialog({
                 }
               />
             </div>
+            {patient.hostel && (
+              <DetailItem icon={MapPin} label="Asrama" value={patient.hostel} />
+            )}
             {patient.address && (
               <DetailItem
                 icon={MapPin}
@@ -202,7 +207,8 @@ export function PatientDetailDialog({
             <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
               Emergency Contact
             </h3>
-            {patient.emergency_contact_name || patient.emergency_contact_phone ? (
+            {patient.emergency_contact_name ||
+            patient.emergency_contact_phone ? (
               <div className="grid grid-cols-2 gap-4">
                 <DetailItem
                   icon={Users}

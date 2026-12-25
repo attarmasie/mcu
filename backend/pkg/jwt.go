@@ -1,13 +1,26 @@
 package jwt
 
 import (
+	"crypto/rand"
 	"errors"
+	"os"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var jwtSecret = []byte("your-secret-key-change-this")
+var jwtSecret = func() []byte {
+	if secret := os.Getenv("JWT_SECRET"); secret != "" {
+		if len(secret) < 32 {
+			panic("JWT_SECRET must be at least 32 bytes")
+		}
+		return []byte(secret)
+	}
+	// Local installations without a configured secret invalidate sessions on restart.
+	secret := make([]byte, 32)
+	rand.Read(secret)
+	return secret
+}()
 
 type Claims struct {
 	UserID string `json:"user_id"`
@@ -37,7 +50,7 @@ func ParseToken(tokenStr string) (*Claims, error) {
 		&Claims{},
 		func(t *jwt.Token) (interface{}, error) {
 			return jwtSecret, nil
-		},
+		}, jwt.WithValidMethods([]string{"HS256"}),
 	)
 	if err != nil {
 		return nil, err

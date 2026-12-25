@@ -57,8 +57,8 @@ func (r *patientCheckupRepository) FindAll(ctx context.Context, page, perPage in
 	if filter.Search != "" {
 		searchPattern := "%" + filter.Search + "%"
 		query = query.Where(
-			"chief_complaint ILIKE ? OR diagnosis ILIKE ? OR notes ILIKE ? OR doctor_name ILIKE ? OR CAST(symptoms AS TEXT) ILIKE ?",
-			searchPattern, searchPattern, searchPattern, searchPattern, searchPattern,
+			"chief_complaint ILIKE ? OR diagnosis ILIKE ? OR notes ILIKE ? OR doctor_name ILIKE ? OR CAST(symptoms AS TEXT) ILIKE ? OR patient_id IN (SELECT id FROM patients WHERE full_name ILIKE ?)",
+			searchPattern, searchPattern, searchPattern, searchPattern, searchPattern, searchPattern,
 		)
 	}
 
@@ -86,8 +86,8 @@ func (r *patientCheckupRepository) FindAll(ctx context.Context, page, perPage in
 		return nil, 0, err
 	}
 
-	err := query.
-		Order("visit_date DESC, created_at DESC").
+	err := query.Preload("Patient").
+		Order("visit_date DESC, created_at DESC, id DESC").
 		Offset(offset).
 		Limit(perPage).
 		Find(&checkups).Error

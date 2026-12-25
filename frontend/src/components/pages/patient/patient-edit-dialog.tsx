@@ -59,6 +59,7 @@ export function PatientEditDialog({
       patient_type: undefined,
       phone_number: "",
       email: "",
+      hostel: "",
       address: "",
       medical_record_number: "",
       emergency_contact_name: "",
@@ -81,6 +82,7 @@ export function PatientEditDialog({
           patient.patient_type as CreatePatientFormData["patient_type"],
         phone_number: patient.phone_number,
         email: patient.email ?? "",
+        hostel: patient.hostel ?? "",
         address: patient.address ?? "",
         medical_record_number: patient.medical_record_number ?? "",
         emergency_contact_name: patient.emergency_contact_name ?? "",
@@ -103,6 +105,7 @@ export function PatientEditDialog({
         patient_type: data.patient_type,
         phone_number: data.phone_number,
         email: data.email || null,
+        hostel: data.hostel || null,
         address: data.address || null,
         medical_record_number: data.medical_record_number || null,
         emergency_contact_name: data.emergency_contact_name || null,
@@ -293,6 +296,20 @@ export function PatientEditDialog({
                       placeholder="List any known allergies..."
                       {...field}
                     />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="hostel"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Asrama</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Asrama A" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

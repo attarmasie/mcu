@@ -1,3 +1,4 @@
+import { MonthlyExport } from "../monthly-export";
 import { DataTable } from "@/components/common/data-table";
 import { columns } from "@/components/pages/medicine/columns";
 import type { ListMedicinesParams } from "@/generated/models";
@@ -63,11 +64,13 @@ export function MedicineListPage() {
         <MedicineFormDialog />
       </div>
 
+      <MonthlyExport />
       {lowStockMedicines.length > 0 && (
         <div className="flex items-start gap-3 rounded-lg border border-destructive/50 bg-destructive/10 p-4">
           <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="text-sm font-semibold text-destructive">
+      <MonthlyExport />
               {lowStockMedicines.length} obat dengan stok rendah
             </p>
             <p className="text-xs text-destructive/80">

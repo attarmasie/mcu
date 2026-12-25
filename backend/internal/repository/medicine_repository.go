@@ -84,7 +84,7 @@ func (r *medicineRepository) FindAll(
 	}
 
 	err := query.
-		Order("name ASC").
+		Order("name ASC, id ASC").
 		Offset(offset).
 		Limit(perPage).
 		Find(&medicines).Error

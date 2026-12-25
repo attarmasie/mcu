@@ -16,6 +16,7 @@ export const createPatientSchema = z.object({
     }),
   phone_number: z.string().min(1, "Phone number is required"),
   email: z.string().email("Invalid email").optional().or(z.literal("")),
+  hostel: z.string().trim().optional(),
   address: z.string().optional(),
   medical_record_number: z.string().optional(),
   emergency_contact_name: z.string().optional(),

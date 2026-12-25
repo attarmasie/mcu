@@ -31,7 +31,9 @@ func (r *Router) Setup(isDevelopment bool) *gin.Engine {
 	router.Use(middleware.CORS())
 	router.Use(middleware.RequestID())
 	router.Use(middleware.OTelHTTP())
-	router.Use(middleware.AccessLog())
+	if isDevelopment {
+		router.Use(middleware.AccessLog())
+	}
 	router.Use(middleware.PrometheusHTTPMetrics())
 	router.Use(middleware.RateLimit(100, time.Minute))
 

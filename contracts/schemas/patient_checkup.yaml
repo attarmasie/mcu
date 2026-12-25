@@ -63,6 +63,8 @@ PatientCheckup:
       format: uuid
       example: "123e4567-e89b-12d3-a456-426614174000"
       description: Patient UUID
+    patient_name:
+      type: string
     visit_date:
       type: string
       format: date-time
@@ -281,6 +283,9 @@ UpdatePatientCheckupRequest:
     - symptoms
     - status
   properties:
+    patient_id:
+      type: string
+      format: uuid
     visit_date:
       type: string
       format: date-time

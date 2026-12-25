@@ -60,7 +60,14 @@ func main() {
 	}
 
 	// Hash password
-	if err := admin.HashPassword("mcuattarmasi"); err != nil {
+	password := os.Getenv("MCU_ADMIN_PASSWORD")
+	if password == "" && !cfg.IsProduction() {
+		password = "mcuattarmasi"
+	}
+	if len(password) < 16 && cfg.IsProduction() {
+		log.Fatal("Set MCU_ADMIN_PASSWORD with at least 16 characters")
+	}
+	if err := admin.HashPassword(password); err != nil {
 		log.Fatalf("Failed to hash password: %v", err)
 	}
 
@@ -75,7 +82,7 @@ func main() {
 	log.Printf("👤 Name:     %s", admin.Name)
 	log.Printf("🔑 Role:     %s", admin.Role)
 	log.Printf("🆔 ID:       %s", admin.ID)
-	log.Printf("🔐 Password: mcuattarmasi")
+
 	log.Println("=" + fmt.Sprintf("%50s", "="))
 	log.Println("🎉 Seeding completed!")
 }
