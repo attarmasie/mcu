@@ -11,6 +11,7 @@ import (
 )
 
 type PatientService interface {
+	ImportPatients(ctx context.Context, patients []models.Patient, commit bool) ([]ImportIssue,error)
 	CreatePatient(ctx context.Context, patient *models.Patient) error
 	GetPatient(ctx context.Context, id generated.IdParam) (*models.Patient, error)
 	ListPatients(ctx context.Context, page, perPage int, filter repository.PatientFilter) ([]models.Patient, int64, error)

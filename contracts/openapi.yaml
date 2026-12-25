@@ -49,6 +49,9 @@ paths:
   /patients:
     $ref: "./paths/patient.yaml#/patients"
 
+  /patients/import:
+    $ref: "./paths/patient.yaml#/patients_import"
+
   /patients/{id}:
     $ref: "./paths/patient.yaml#/patients_by_id"
 

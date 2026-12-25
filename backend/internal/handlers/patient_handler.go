@@ -3,6 +3,7 @@ package handlers
 import (
 	"backend/internal/generated"
 	"backend/internal/handlers/mapper"
+	"backend/internal/models"
 	"backend/internal/repository"
 	"backend/internal/service"
 	"net/http"
@@ -151,4 +152,31 @@ func (h *PatientHandler) DeletePatient(c *gin.Context, id generated.IdParam) {
 	}
 
 	c.Status(http.StatusNoContent)
+}
+
+func (h *PatientHandler) ImportPatients(c *gin.Context) {
+	if c.GetString("role") != "admin" {
+		c.JSON(403, gin.H{"message": "Admin access required"})
+		return
+	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 1024*1024)
+	var req generated.ImportPatientsJSONBody
+	if err := c.ShouldBindJSON(&req); err != nil || len(req.Patients) < 1 || len(req.Patients) > 1000 {
+		c.JSON(400, gin.H{"message": "Invalid patient batch"})
+		return
+	}
+	patients := make([]models.Patient, len(req.Patients))
+	for i, row := range req.Patients {
+		patients[i] = *mapper.ToModelPatient(row)
+	}
+	issues, err := h.service.ImportPatients(c.Request.Context(), patients, req.Commit)
+	if err != nil {
+		c.JSON(500, gin.H{"message": "Patient import failed"})
+		return
+	}
+	inserted := 0
+	if req.Commit && len(issues) == 0 {
+		inserted = len(patients)
+	}
+	c.JSON(200, gin.H{"inserted": inserted, "issues": issues})
 }

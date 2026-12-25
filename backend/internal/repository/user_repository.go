@@ -66,7 +66,11 @@ func (r *userRepository) FindAll(ctx context.Context, page, perPage int) ([]mode
 }
 
 func (r *userRepository) Update(ctx context.Context, user *models.User) error {
-	return r.db.WithContext(ctx).Save(user).Error
+	query := r.db.WithContext(ctx)
+	if user.Password == "" {
+		query = query.Omit("Password")
+	}
+	return query.Save(user).Error
 }
 
 func (r *userRepository) Delete(ctx context.Context, id generated.IdParam) error {

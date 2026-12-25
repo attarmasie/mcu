@@ -1,3 +1,5 @@
+import { PatientImportDialog } from "./patient-import-dialog";
+import { useAuth } from "@/hooks/use-auth";
 import { DataTable } from "@/components/common/data-table";
 import { columns } from "@/components/pages/patient/columns";
 import { PatientFormDialog } from "@/components/pages/patient/patient-form-dialog";
@@ -20,6 +22,8 @@ type PatientFilters = {
 };
 
 export function PatientListPage() {
+  const { getCurrentUser } = useAuth();
+  const isAdmin = getCurrentUser().user?.role === "admin";
   const {
     pagination,
     setPagination,
@@ -40,9 +44,12 @@ export function PatientListPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap gap-2 items-center justify-between">
         <h1 className="text-2xl font-bold">Patients</h1>
-        <PatientFormDialog />
+        <div className="flex flex-wrap gap-2">
+          {isAdmin && <PatientImportDialog />}
+          <PatientFormDialog />
+        </div>
       </div>
 
       <DataTable

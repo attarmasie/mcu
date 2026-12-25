@@ -6,6 +6,7 @@ import (
 	"backend/internal/models"
 	"backend/internal/service"
 	"net/http"
+	"unicode/utf8"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -146,6 +147,19 @@ func (h *UserHandler) UpdateUser(c *gin.Context, id generated.IdParam) {
 			Message: "Failed to fetch user",
 		})
 		return
+	}
+
+	// An omitted password must never overwrite the stored hash from cached user data.
+	existing.Password = ""
+	if req.Password != nil && *req.Password != "" {
+		if utf8.RuneCountInString(*req.Password) < 6 || len(*req.Password) > 72 {
+			c.JSON(http.StatusBadRequest, generated.Error{Message: "Password must have at least 6 characters and at most 72 bytes"})
+			return
+		}
+		if err := existing.HashPassword(*req.Password); err != nil {
+			c.JSON(http.StatusInternalServerError, generated.Error{Message: "Failed to hash password"})
+			return
+		}
 	}
 
 	// Update fields
